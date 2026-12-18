@@ -4,6 +4,57 @@
   },
   "releases": [
     {
+      "date": "2026-12-18",
+      "version": "v4.9.1",
+      "message": "メンテナンス後にゲーム画面が窓の大きさに合わせて拡大・縮小されなくなっていた不具合を直しました。あわせて、内部で使っているライブラリ（React、文字認識の Tesseract.js など）を更新しました。",
+      "commits": [
+        {
+          "hash": "f4cd8148a55215de34e7999d5a6d99a2e017d929",
+          "title": "ゲーム iframe のホスト変更に追従する"
+        },
+        {
+          "hash": "4c601e13c169d3845c9b08dd292df25f79597af3",
+          "title": "ci: Node.jsをmajor指定と最新版確認へ変更"
+        },
+        {
+          "hash": "7f0af8b49d1f6a5fb9bfe1c72355413486aac6e4",
+          "title": "fix: Node.jsの11月セキュリティ更新に対応"
+        },
+        {
+          "hash": "975178fe4771e24b2141a501eaa7fa71bf9e6e73",
+          "title": "CLAUDE.md にあった指示を AGENTS.md へ移す"
+        },
+        {
+          "hash": "b5787e0f1e3dd7b593150efae137810ce55e4138",
+          "title": "CLAUDE.md を削除する"
+        },
+        {
+          "hash": "381858f19d70dacad1db3a82b2376f3ea4e440c4",
+          "title": "remove-remote-code を pnpm build に含める"
+        },
+        {
+          "hash": "c2b143b7ad00a49c5c75b339c9f034ed5d98c0a9",
+          "title": "pnpm を 11 に上げる"
+        },
+        {
+          "hash": "742bec2ed2998d33302dd4d9b36de3d677d1727c",
+          "title": "React を 19、react-router-dom を 7 に上げる"
+        },
+        {
+          "hash": "2f0ccbbf15d47f669f001e014a3404f110fa01fa",
+          "title": "開発用の依存と minor・patch の依存を更新する"
+        },
+        {
+          "hash": "77b302b43ac6b5295c7e6e1c5b4d9e5c5f36f163",
+          "title": "tesseract.js 7 に合わせて tesseract.js-core を 7 に上げ、relaxed SIMD 版コアを同梱する"
+        },
+        {
+          "hash": "7b966153162c8d522671a48b342e1509b8cddd68",
+          "title": "chore: Node.js 2026-10 セキュリティリリースに合わせて engines.node を v22.23.4 に更新"
+        }
+      ]
+    },
+    {
       "date": "2026-10-01",
       "version": "v4.9.0",
       "message": "遠征の帰投予告、任務トラッカー、出撃記録の一覧とエクスポートなどを追加し、ゲーム窓や通知まわりの不具合を多数修正しました。",
