@@ -1,65 +1,61 @@
 /**
- * X API v2の公式ルールに基づいて文字の重み（weight）を計算
- * - CJK文字（日本語・中国語・韓国語）: 2文字
- * - 絵文字: 2文字
- * - URL: 23文字（実際の長さに関わらず）
- * - その他: 1文字
+ * X（旧 Twitter）の投稿文字数（weight）を計算する。
+ * 規則は X 公式の twitter-text（config v3）に合わせる。
+ * - 次のコードポイント範囲の文字は 1、それ以外は 2 と数える
+ *   - U+0000〜U+10FF（ラテン文字・基本記号など）
+ *   - U+2000〜U+200D、U+2010〜U+201F、U+2032〜U+2037（一般句読点の一部）
+ *   例えば「…」（U+2026）や全角の句読点はこの範囲の外なので 2 になる
+ * - 絵文字は、結合した列（肌色・ZWJ シーケンスなど）を含めて 1 つで 2 と数える
+ * - URL は実際の長さに関わらず 23 と数える
+ * - 数える前に NFC 正規化する
  * @see https://docs.x.com/fundamentals/counting-characters
+ * @see https://github.com/twitter/twitter-text/blob/master/config/v3.json
  */
-export const calculateTwitterWeight = (text: string): number => {
+
+// weight 1 として数えるコードポイント範囲（両端を含む）
+const SINGLE_WEIGHT_RANGES: ReadonlyArray<readonly [number, number]> = [
+  [0x0000, 0x10ff],
+  [0x2000, 0x200d],
+  [0x2010, 0x201f],
+  [0x2032, 0x2037],
+];
+
+const DEFAULT_WEIGHT = 2;
+const EMOJI_WEIGHT = 2;
+const URL_WEIGHT = 23;
+
+const URL_REGEX = /https?:\/\/[^\s]+/g;
+const EMOJI_REGEX = /\p{Extended_Pictographic}/u;
+
+const segmenter = new Intl.Segmenter(undefined, { granularity: "grapheme" });
+
+const weightOfCodePoint = (code: number): number => {
+  const isSingle = SINGLE_WEIGHT_RANGES.some(([start, end]) => code >= start && code <= end);
+  return isSingle ? 1 : DEFAULT_WEIGHT;
+};
+
+// URL を含まない文字列の weight を数える
+const weightOfPlainText = (text: string): number => {
   let weight = 0;
-
-  // URLを先に抽出して23文字として計算
-  const urlRegex = /https?:\/\/[^\s]+/g;
-  const urls: string[] = [];
-  const textWithoutUrls = text.replace(urlRegex, (match) => {
-    urls.push(match);
-    return "\u0000".repeat(match.length); // プレースホルダー
-  });
-
-  const chars = Array.from(textWithoutUrls);
-
-  for (const char of chars) {
-    // URLプレースホルダーはスキップ
-    if (char === "\u0000") {
+  for (const { segment } of segmenter.segment(text)) {
+    if (EMOJI_REGEX.test(segment)) {
+      weight += EMOJI_WEIGHT;
       continue;
     }
-
-    const code = char.codePointAt(0);
-    if (!code) {
-      weight += 1;
-      continue;
+    for (const char of segment) {
+      weight += weightOfCodePoint(char.codePointAt(0) ?? 0);
     }
-
-    // CJK文字範囲（中国語・日本語・韓国語）
-    if (
-      (code >= 0x3000 && code <= 0x303f) || // CJK記号・句読点
-      (code >= 0x3040 && code <= 0x309f) || // ひらがな
-      (code >= 0x30a0 && code <= 0x30ff) || // カタカナ
-      (code >= 0x4e00 && code <= 0x9faf) || // CJK統合漢字
-      (code >= 0xff00 && code <= 0xffef) // 全角英数字
-    ) {
-      weight += 2;
-      continue;
-    }
-
-    // 絵文字範囲（基本的な絵文字ブロック）
-    if (
-      (code >= 0x1f300 && code <= 0x1f9ff) || // 各種絵文字
-      (code >= 0x2600 && code <= 0x27bf) // その他の記号
-    ) {
-      weight += 2;
-      continue;
-    }
-
-    // デフォルト（ラテン文字、数字、基本記号など）
-    weight += 1;
   }
-
-  // URL分を追加
-  weight += urls.length * 23;
-
   return weight;
+};
+
+export const calculateTwitterWeight = (text: string): number => {
+  const normalized = text.normalize("NFC");
+  const urlCount = normalized.match(URL_REGEX)?.length ?? 0;
+  // URL を取り除いた残りの部分を、それぞれ別に数える
+  const plainParts = normalized.split(URL_REGEX);
+  const plainWeight = plainParts.reduce((sum, part) => sum + weightOfPlainText(part), 0);
+  return plainWeight + urlCount * URL_WEIGHT;
 };
 
 // Xの投稿可能な最大文字数

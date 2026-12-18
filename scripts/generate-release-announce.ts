@@ -156,28 +156,22 @@ const composeTweet = (note: ReleaseNote, release: Release, options: AnnounceOpti
     const available = MAX_TWEET_LENGTH - currentWeight - newlineWeight;
     if (available <= 0) return "";
 
-    // 1文字ずつ追加していって制限に収まるか確認
+    if (calculateTwitterWeight(input) <= available) {
+      return input;
+    }
+
+    // 切り詰めるときは末尾に「…」を付けるので、その分を先に差し引いて詰める
+    const ellipsis = "…";
+    const budget = available - calculateTwitterWeight(ellipsis);
     let result = "";
     for (const char of Array.from(input)) {
       const testResult = result + char;
-      if (calculateTwitterWeight(testResult) > available) {
+      if (calculateTwitterWeight(testResult) > budget) {
         break;
       }
       result = testResult;
     }
-
-    if (result.length === 0) {
-      return "";
-    }
-    if (result.length < Array.from(input).length) {
-      // 切り詰めが必要な場合は最後に「…」を追加
-      const withEllipsis = result.slice(0, -1) + "…";
-      if (calculateTwitterWeight(withEllipsis) <= available) {
-        return withEllipsis;
-      }
-      return result;
-    }
-    return result;
+    return result.length > 0 ? result + ellipsis : "";
   }
 
   function canFit(line: string): boolean {
