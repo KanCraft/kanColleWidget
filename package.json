@@ -25,7 +25,7 @@
     "jstorm": "^0.18.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router-dom": "^7.18.4",
+    "react-router-dom": "^7.18.7",
     "tesseract.js": "^7.0.0",
     "tesseract.js-core": "^7.0.0"
   },
@@ -42,7 +42,7 @@
     "@vitejs/plugin-react-swc": "^4.3.3",
     "@vitest/coverage-v8": "^5.0.5",
     "dotenv": "^18.0.9",
-    "eslint": "^10.13.0",
+    "eslint": "^10.17.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.7",
     "globals": "^17.13.0",
@@ -53,8 +53,8 @@
     "too": "3.3.0",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.72.0",
-    "vite": "^6.4.4",
+    "typescript-eslint": "^8.76.0",
+    "vite": "^6.4.6",
     "vitest": "^5.0.5"
   }
 }
