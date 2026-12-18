@@ -204,7 +204,7 @@ export class Launcher {
   }
 
   /**
-   * osapi.dmm.com/gadgets/ifr?... 形式の iframe が完全に読み込まれるまで待機する。
+   * osapi.games.dmm.com/gadgets/ifr?... 形式の iframe が完全に読み込まれるまで待機する。
    * @param tabId 
    * @param timeout 
    * @returns 
@@ -215,7 +215,7 @@ export class Launcher {
     return new Promise<chrome.webNavigation.GetAllFrameResultDetails>((resolve, reject) => {
       const check = async (timeoutMilliseconds: number) => {
         const all_webframes = (await chrome.webNavigation.getAllFrames({ tabId }) || []);
-        const found = all_webframes.find(f => f.url.includes("osapi.dmm.com/gadgets/ifr"));
+        const found = all_webframes.find(f => f.url.includes("osapi.games.dmm.com/gadgets/ifr"));
         if (found) return resolve(found);
         if (timeoutMilliseconds <= 0) return reject(new Error("Timeout waiting for inner iframe loaded"));
         setTimeout(() => check(timeoutMilliseconds - 500), 500);

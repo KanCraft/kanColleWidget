@@ -18,7 +18,7 @@
   ],
   "host_permissions": [
     "*://play.games.dmm.com/game/kancolle/*",
-    "*://osapi.dmm.com/*",
+    "*://osapi.games.dmm.com/*",
     "*://*.kancolle-server.com/*",
     "<all_urls>"
   ],

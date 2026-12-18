@@ -10,7 +10,7 @@ vi.hoisted(() => {
     // open() 内の waitForInnerIframeLoaded が内側 iframe を即座に見つけられるようにする
     webNavigation: {
       getAllFrames: vi.fn().mockResolvedValue([
-        { frameId: 1, url: "https://osapi.dmm.com/gadgets/ifr?game" },
+        { frameId: 1, url: "https://osapi.games.dmm.com/gadgets/ifr?game" },
       ]),
     },
     // find() が所有権レジストリ（GameWindowRegistry）を参照するため、
