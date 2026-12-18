@@ -6,8 +6,16 @@
     {
       "date": "2026-12-18",
       "version": "v4.9.1",
-      "message": "メンテナンス後にゲーム画面が窓の大きさに合わせて拡大・縮小されなくなっていた不具合を直しました。あわせて、内部で使っているライブラリ（React、文字認識の Tesseract.js など）を更新しました。",
+      "message": "メンテナンス後にゲーム画面が窓の大きさに合わせて拡大・縮小されなくなっていた不具合を直しました。あわせて、内部で使っているライブラリ（React、文字認識の Tesseract.js など）を更新し、依存ライブラリの脆弱性を修正しました。",
       "commits": [
+        {
+          "hash": "2e752aa639ca9df7d2bd3eb2a277f26e6a994cb3",
+          "title": "依存関係の脆弱性を解消する（vite、react-router、cross-spawn、minimatch、semver、zod）"
+        },
+        {
+          "hash": "6e48872a668db25de720b896f2b9ec3ab683f041",
+          "title": "v4.9.1"
+        },
         {
           "hash": "f4cd8148a55215de34e7999d5a6d99a2e017d929",
           "title": "ゲーム iframe のホスト変更に追従する"
