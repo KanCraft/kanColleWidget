@@ -17,7 +17,7 @@ import { ScriptingService } from "../src/services/ScriptingService";
 
 const win = { id: 10, tabs: [{ id: 1 }] } as unknown as chrome.windows.Window;
 const innerIframe = { frameId: 1 } as unknown as chrome.webNavigation.GetAllFrameResultDetails;
-const osapiFrame = { frameId: 1, url: "https://osapi.dmm.com/gadgets/ifr?game" };
+const osapiFrame = { frameId: 1, url: "https://osapi.games.dmm.com/gadgets/ifr?game" };
 
 // scripting.func に渡されたコールバックを jsdom の window 上で実際に実行するスタブ。
 // これにより check-and-set（__kancolleWidgetActivated の読み書き）の実挙動を検証できる。
